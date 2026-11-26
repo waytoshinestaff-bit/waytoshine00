@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WAY TO SHINE ✦ EDN48 & TLP48</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== TOP HEADER ===== -->
+    <header class="top-header" id="topHeader">
+        <button class="header-back" id="headerBack" onclick="goBack()" style="display:none">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="header-left">
+            <span class="header-home-icon" id="headerHomeIcon">🏠</span>
+            <span class="header-title" id="headerTitle">WAY TO SHINE</span>
+        </div>
+        <div class="header-right">
+            <button class="header-icon-btn" onclick="navigateTo('members-edn')"><i class="fas fa-th-list"></i></button>
+            <button class="header-icon-btn"><i class="fas fa-clone"></i></button>
+            <button class="header-icon-btn"><i class="fas fa-search"></i></button>
+        </div>
+    </header>
+
+    <!-- ===== APP CONTENT ===== -->
+    <main class="app-content" id="appContent">
+
+        <!-- PAGE: WELCOME -->
+        <div class="page active" id="page-welcome">
+            <div class="welcome-container">
+                <div class="welcome-logo-area">
+                    <div class="welcome-sparkle">✦</div>
+                    <h1 class="welcome-title">WAY TO SHINE</h1>
+                    <p class="welcome-sub">illuminate your world</p>
+                </div>
+                <div class="welcome-groups">
+                    <div class="welcome-group-card edn-gradient" onclick="selectGroup('edn')">
+                        <div class="wg-badge">⭐ EDN48</div>
+                        <h2>SHINE WITH EDN48</h2>
+                        <p>THE STARS — ดาวที่ส่องสว่าง</p>
+                        <button class="wg-btn">เข้าสู่ EDN48 →</button>
+                    </div>
+                    <div class="welcome-group-card tlp-gradient" onclick="selectGroup('tlp')">
+                        <div class="wg-badge">🌷 TLP48</div>
+                        <h2>SHINE WITH TLP48</h2>
+                        <p>THE TULIPS — ดอกทิวลิปบานสะพรั่ง</p>
+                        <button class="wg-btn">เข้าสู่ TLP48 →</button>
+                    </div>
+                </div>
+                <button class="welcome-artist-btn" onclick="navigateTo('artists')">
+                    ✦ WAY TO SHINE ARTISTS ✦
+                </button>
+            </div>
+        </div>
+
+        <!-- PAGE: EDN48 HOME -->
+        <div class="page" id="page-edn-home">
+            <!-- Pull to refresh indicator -->
+            <div class="pull-refresh"><div class="refresh-spinner"></div></div>
+            <!-- Banner Slider -->
+            <div class="banner-slider">
+                <div class="banner-slides" id="ednBannerSlides">
+                    <div class="banner-slide edn-gradient">
+                        <span class="banner-label">EDN48 • EVENT</span>
+                        <h2 class="banner-heading">SHINE WITH EDN48</h2>
+                        <p class="banner-desc">ติดตามงานและกิจกรรมล่าสุด</p>
+                        <button class="banner-btn" onclick="switchTab('edn-home','works')">ดูผลงานล่าสุด →</button>
+                    </div>
+                    <div class="banner-slide edn-gradient-2">
+                        <span class="banner-label">EDN48 • MUSIC</span>
+                        <h2 class="banner-heading">1st SINGLE OUT NOW</h2>
+                        <p class="banner-desc">Starlight Symphony ✦</p>
+                        <button class="banner-btn" onclick="navigateTo('music')">ฟังเลย →</button>
+                    </div>
+                    <div class="banner-slide edn-gradient-3">
+                        <span class="banner-label">EDN48 • SPARK</span>
+                        <h2 class="banner-heading">VOTE NOW ⭐</h2>
+                        <p class="banner-desc">โหวตให้เมมเบอร์ที่คุณรัก</p>
+                        <button class="banner-btn" onclick="navigateTo('spark')">เปิด Spark →</button>
+                    </div>
+                </div>
+                <div class="banner-dots" id="ednBannerDots">
+                    <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- EVENTS -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> EVENTS</h3>
+                <div class="event-banner edn-event-bg">
+                    <h3>UPCOMING EDN48 EVENTS</h3>
+                    <span class="event-icon">✦</span>
+                </div>
+                <div class="event-list" id="ednEventList"></div>
+            </div>
+
+            <!-- SPARK OF THE MONTH -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> SPARK OF THE MONTH</h3>
+                <div class="spark-card">
+                    <div class="spark-card-top">
+                        <span class="spark-label">EDN48 × TLP48</span>
+                        <span class="spark-star-label">⭐ STAR</span>
+                    </div>
+                    <p class="spark-desc">ระบบโหวตรวมทั้งสองกลุ่ม</p>
+                    <button class="spark-open-btn" onclick="navigateTo('spark')">OPEN SPARK VOTE</button>
+                </div>
+                <!-- Special Fans Day -->
+                <div class="fans-day-section">
+                    <div class="fans-day-header">
+                        <span class="fans-day-title">Special Fans Day</span>
+                        <span class="fans-day-see-all" onclick="navigateTo('spark')">See All ›</span>
+                    </div>
+                    <div class="fans-day-circles" id="ednFansDayCircles"></div>
+                </div>
+                <!-- Spark member cards horizontal -->
+                <div class="spark-members-scroll" id="ednSparkScroll"></div>
+            </div>
+
+            <!-- EDEN CLUB ZONE -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> EDEN CLUB</h3>
+                <div class="zone-card" onclick="navigateTo('eden-club')">
+                    <div class="zone-card-icon edn-zone-icon">👑</div>
+                    <div class="zone-card-info">
+                        <h4>EDEN CLUB</h4>
+                        <p>Redeem Code • Token • STAR • Membership</p>
+                    </div>
+                    <i class="fas fa-chevron-right zone-arrow"></i>
+                </div>
+            </div>
+
+            <!-- MENU -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> MENU</h3>
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="navigateTo('eden-club')">
+                        <div class="menu-icon edn-menu-icon">👑</div>
+                        <span>Eden Club</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('major-vote')">
+                        <div class="menu-icon vote-menu-icon">🗳️</div>
+                        <span>Major Vote</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('members-edn')">
+                        <div class="menu-icon members-menu-icon">👥</div>
+                        <span>Members</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('account')">
+                        <div class="menu-icon account-menu-icon">👤</div>
+                        <span>Account</span>
+                    </div>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-list-item" onclick="navigateTo('members-edn')">
+                        <i class="fas fa-users"></i> <span>Members</span>
+                    </div>
+                    <div class="menu-list-item" onclick="switchTab('edn-home','works')">
+                        <i class="fas fa-star"></i> <span>Works</span>
+                    </div>
+                    <div class="menu-list-item" onclick="navigateTo('music')">
+                        <i class="fas fa-music"></i> <span>Music Audio</span>
+                    </div>
+                    <div class="menu-list-item" onclick="navigateTo('major-vote')">
+                        <i class="fas fa-trophy"></i> <span>Major Vote</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LATEST WORKS -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> LATEST WORKS</h3>
+                <div class="works-link-card" onclick="switchTab('edn-home','works')">
+                    <h4>EDN48 Latest Works</h4>
+                    <p>ดูผลงานล่าสุด →</p>
+                </div>
+                <div class="works-link-card" onclick="navigateTo('music')">
+                    <h4>MUSIC AUDIO</h4>
+                    <p>ฟังเพลง →</p>
+                </div>
+            </div>
+
+            <!-- EDN48 SINGLE -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> EDN48 SINGLE</h3>
+                <div class="single-banner edn-gradient">
+                    <h3>EDN48 SINGLE • STARLIGHT ⭐</h3>
+                </div>
+                <p class="single-credit">WAY TO SHINE • EDN48</p>
+            </div>
+        </div>
+
+        <!-- PAGE: TLP48 HOME -->
+        <div class="page" id="page-tlp-home">
+            <div class="pull-refresh"><div class="refresh-spinner"></div></div>
+            <div class="banner-slider">
+                <div class="banner-slides" id="tlpBannerSlides">
+                    <div class="banner-slide tlp-gradient">
+                        <span class="banner-label">TLP48 • EVENT</span>
+                        <h2 class="banner-heading">SHINE WITH TLP48</h2>
+                        <p class="banner-desc">ติดตามงานและกิจกรรมล่าสุด</p>
+                        <button class="banner-btn" onclick="switchTab('tlp-home','works')">ดูผลงานล่าสุด →</button>
+                    </div>
+                    <div class="banner-slide tlp-gradient-2">
+                        <span class="banner-label">TLP48 • MUSIC</span>
+                        <h2 class="banner-heading">1st SINGLE OUT NOW</h2>
+                        <p class="banner-desc">Tulip Garden 🌷</p>
+                        <button class="banner-btn" onclick="navigateTo('music')">ฟังเลย →</button>
+                    </div>
+                </div>
+                <div class="banner-dots" id="tlpBannerDots">
+                    <span class="dot active"></span><span class="dot"></span>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> EVENTS</h3>
+                <div class="event-banner tlp-event-bg">
+                    <h3>UPCOMING TLP48 EVENTS 🌸</h3>
+                </div>
+                <div class="event-list" id="tlpEventList"></div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> SPARK OF THE MONTH</h3>
+                <div class="spark-card">
+                    <div class="spark-card-top">
+                        <span class="spark-label">EDN48 × TLP48</span>
+                        <span class="spark-star-label">⭐ STAR</span>
+                    </div>
+                    <p class="spark-desc">ระบบโหวตรวมทั้งสองกลุ่ม</p>
+                    <button class="spark-open-btn" onclick="navigateTo('spark')">OPEN SPARK VOTE</button>
+                </div>
+                <div class="fans-day-section">
+                    <div class="fans-day-header">
+                        <span class="fans-day-title">Special Fans Day</span>
+                        <span class="fans-day-see-all" onclick="navigateTo('spark')">See All ›</span>
+                    </div>
+                    <div class="fans-day-circles" id="tlpFansDayCircles"></div>
+                </div>
+                <div class="spark-members-scroll" id="tlpSparkScroll"></div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> TULIPS ZONE</h3>
+                <div class="zone-card" onclick="navigateTo('tulips-zone')">
+                    <div class="zone-card-icon tlp-zone-icon">🌷</div>
+                    <div class="zone-card-info">
+                        <h4>TULIPS ZONE</h4>
+                        <p>Redeem Code • Token • STAR • Membership</p>
+                    </div>
+                    <i class="fas fa-chevron-right zone-arrow"></i>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> MENU</h3>
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="navigateTo('tulips-zone')">
+                        <div class="menu-icon tlp-menu-icon">🌷</div>
+                        <span>Tulips Zone</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('major-vote')">
+                        <div class="menu-icon vote-menu-icon">🗳️</div>
+                        <span>Major Vote</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('members-tlp')">
+                        <div class="menu-icon members-menu-icon">👥</div>
+                        <span>Members</span>
+                    </div>
+                    <div class="menu-item" onclick="navigateTo('account')">
+                        <div class="menu-icon account-menu-icon">👤</div>
+                        <span>Account</span>
+                    </div>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-list-item" onclick="navigateTo('members-tlp')"><i class="fas fa-users"></i> <span>Members</span></div>
+                    <div class="menu-list-item" onclick="switchTab('tlp-home','works')"><i class="fas fa-star"></i> <span>Works</span></div>
+                    <div class="menu-list-item" onclick="navigateTo('music')"><i class="fas fa-music"></i> <span>Music Audio</span></div>
+                    <div class="menu-list-item" onclick="navigateTo('major-vote')"><i class="fas fa-trophy"></i> <span>Major Vote</span></div>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> LATEST WORKS</h3>
+                <div class="works-link-card" onclick="switchTab('tlp-home','works')"><h4>TLP48 Latest Works</h4><p>ดูผลงานล่าสุด →</p></div>
+                <div class="works-link-card" onclick="navigateTo('music')"><h4>MUSIC AUDIO</h4><p>ฟังเพลง →</p></div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> TLP48 SINGLE</h3>
+                <div class="single-banner tlp-gradient"><h3>TLP48 SINGLE • SHINE 🌸</h3></div>
+                <p class="single-credit">WAY TO SHINE • TLP48</p>
+            </div>
+        </div>
+
+        <!-- PAGE: MEMBERS EDN48 -->
+        <div class="page" id="page-members-edn">
+            <div class="members-banner edn-gradient">
+                <span class="members-banner-label">MEMBERS</span>
+                <h2>EDN48 MEMBERS</h2>
+                <p>สมาชิกทั้งหมดของ EDN48</p>
+            </div>
+            <div class="gen-tabs">
+                <button class="gen-tab active" onclick="filterGen('edn','all',this)">ALL</button>
+                <button class="gen-tab" onclick="filterGen('edn','1',this)">GEN 1</button>
+                <button class="gen-tab" onclick="filterGen('edn','2',this)">GEN 2</button>
+            </div>
+            <div class="section">
+                <h3 class="section-heading">
+                    <span class="heading-bar edn-bar"></span> ALL MEMBERS
+                    <span class="member-count" id="ednMemberCount">8 Members</span>
+                </h3>
+                <div class="members-list" id="ednMembersList"></div>
+            </div>
+            <!-- Social Media -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> SOCIAL MEDIA</h3>
+                <div class="social-grid">
+                    <a class="social-item" href="#"><i class="fab fa-instagram"></i> @edn48official</a>
+                    <a class="social-item" href="#"><i class="fab fa-twitter"></i> @EDN48_Official</a>
+                    <a class="social-item" href="#"><i class="fab fa-youtube"></i> EDN48 Official</a>
+                    <a class="social-item" href="#"><i class="fab fa-tiktok"></i> @edn48official</a>
+                    <a class="social-item" href="#"><i class="fab fa-facebook"></i> EDN48 Official</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: MEMBERS TLP48 -->
+        <div class="page" id="page-members-tlp">
+            <div class="members-banner tlp-gradient">
+                <span class="members-banner-label">MEMBERS</span>
+                <h2>TLP48 MEMBERS</h2>
+                <p>สมาชิกทั้งหมดของ TLP48</p>
+            </div>
+            <div class="gen-tabs">
+                <button class="gen-tab active" onclick="filterGen('tlp','all',this)">ALL</button>
+                <button class="gen-tab" onclick="filterGen('tlp','1',this)">GEN 1</button>
+                <button class="gen-tab" onclick="filterGen('tlp','2',this)">GEN 2</button>
+            </div>
+            <div class="section">
+                <h3 class="section-heading">
+                    <span class="heading-bar tlp-bar"></span> ALL MEMBERS
+                    <span class="member-count" id="tlpMemberCount">8 Members</span>
+                </h3>
+                <div class="members-list" id="tlpMembersList"></div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> SOCIAL MEDIA</h3>
+                <div class="social-grid">
+                    <a class="social-item tlp-social" href="#"><i class="fab fa-instagram"></i> @tlp48official</a>
+                    <a class="social-item tlp-social" href="#"><i class="fab fa-twitter"></i> @TLP48_Official</a>
+                    <a class="social-item tlp-social" href="#"><i class="fab fa-youtube"></i> TLP48 Official</a>
+                    <a class="social-item tlp-social" href="#"><i class="fab fa-tiktok"></i> @tlp48official</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: ARTISTS -->
+        <div class="page" id="page-artists">
+            <div class="page-title-area">
+                <h2>WAY TO SHINE ARTISTS</h2>
+                <p>ศิลปินทั้งหมดในสังกัด</p>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> EDN48 ⭐</h3>
+                <div class="artists-scroll" id="artistsEdnScroll"></div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> TLP48 🌷</h3>
+                <div class="artists-scroll" id="artistsTlpScroll"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: EDEN CLUB / TULIPS ZONE -->
+        <div class="page" id="page-eden-club">
+            <div class="page-title-area">
+                <h2>👑 EDEN CLUB</h2>
+                <p>สมาชิกแฟนคลับ Way To Shine</p>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> REDEEM CODE</h3>
+                <div class="redeem-card">
+                    <p>กรอกรหัสเพื่อรับ STAR และ TOKEN พิเศษ</p>
+                    <div class="redeem-form">
+                        <input type="text" id="redeemInput" placeholder="กรอก CODE ที่นี่..." class="redeem-input" maxlength="20">
+                        <button class="redeem-btn" onclick="redeemCode()">REDEEM</button>
+                    </div>
+                    <div id="redeemResult" class="redeem-result"></div>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> MY CURRENCY</h3>
+                <div class="currency-cards">
+                    <div class="currency-card star-currency">
+                        <div class="curr-icon">⭐</div>
+                        <div class="curr-info">
+                            <span class="curr-amount" id="clubStars">0</span>
+                            <span class="curr-label">STARS</span>
+                        </div>
+                        <p class="curr-desc">ใช้โหวต Spark of the Month</p>
+                    </div>
+                    <div class="currency-card token-currency">
+                        <div class="curr-icon">🪙</div>
+                        <div class="curr-info">
+                            <span class="curr-amount" id="clubTokens">0</span>
+                            <span class="curr-label">TOKENS</span>
+                        </div>
+                        <p class="curr-desc">ใช้ซื้อของสะสมและไอเทม</p>
+                    </div>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> TOKEN SHOP</h3>
+                <div class="shop-grid" id="shopGrid"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: TULIPS ZONE (same structure) -->
+        <div class="page" id="page-tulips-zone">
+            <div class="page-title-area">
+                <h2>🌷 TULIPS ZONE</h2>
+                <p>สมาชิกแฟนคลับ TLP48</p>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> REDEEM CODE</h3>
+                <div class="redeem-card">
+                    <p>กรอกรหัสเพื่อรับ STAR และ TOKEN พิเศษ</p>
+                    <div class="redeem-form">
+                        <input type="text" id="redeemInputTlp" placeholder="กรอก CODE ที่นี่..." class="redeem-input" maxlength="20">
+                        <button class="redeem-btn tlp-btn" onclick="redeemCodeTlp()">REDEEM</button>
+                    </div>
+                    <div id="redeemResultTlp" class="redeem-result"></div>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> MY CURRENCY</h3>
+                <div class="currency-cards">
+                    <div class="currency-card star-currency"><div class="curr-icon">⭐</div><div class="curr-info"><span class="curr-amount" id="clubStarsTlp">0</span><span class="curr-label">STARS</span></div><p class="curr-desc">ใช้โหวต Spark of the Month</p></div>
+                    <div class="currency-card token-currency"><div class="curr-icon">🪙</div><div class="curr-info"><span class="curr-amount" id="clubTokensTlp">0</span><span class="curr-label">TOKENS</span></div><p class="curr-desc">ใช้ซื้อของสะสมและไอเทม</p></div>
+                </div>
+            </div>
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar tlp-bar"></span> TOKEN SHOP</h3>
+                <div class="shop-grid" id="shopGridTlp"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: MUSIC AUDIO -->
+        <div class="page" id="page-music">
+            <div class="music-banner" id="musicBanner">
+                <div class="music-banner-inner edn-gradient">
+                    <span class="banner-label">EDN48 MUSIC</span>
+                    <h2 class="banner-heading">YOUR NEXT SONG</h2>
+                    <p class="banner-desc">แบนเนอร์เพลงสลับอัตโนมัติ</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="songs-header">
+                    <h3 class="section-heading"><span class="heading-bar edn-bar"></span> SONGS</h3>
+                    <span class="token-info">TOKEN: <strong id="musicTokens">0</strong></span>
+                </div>
+                <div class="songs-list" id="songsList"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: SPARK -->
+        <div class="page" id="page-spark">
+            <!-- Spark Featured -->
+            <div class="spark-featured" id="sparkFeatured"></div>
+            <!-- Fans Day -->
+            <div class="section">
+                <div class="fans-day-header">
+                    <span class="fans-day-title">Special Fans Day</span>
+                    <span class="fans-day-see-all">See All ›</span>
+                </div>
+                <div class="fans-day-circles" id="sparkFansDayCircles"></div>
+            </div>
+            <!-- Member cards scroll -->
+            <div class="spark-members-scroll" id="sparkMembersScroll"></div>
+            <!-- Ranking -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar edn-bar"></span> SPARK MEMBERS</h3>
+                <div class="spark-filter-tabs">
+                    <button class="spark-filter active" onclick="filterSpark('all',this)">EDN48 × TLP48</button>
+                </div>
+                <div class="spark-ranking" id="sparkRanking"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: MAJOR VOTE -->
+        <div class="page" id="page-major-vote">
+            <div class="page-title-area">
+                <h2>🗳️ MAJOR VOTE</h2>
+                <p>โหวตเมมเบอร์ที่คุณรัก</p>
+            </div>
+            <div class="section">
+                <div class="vote-balance-bar">
+                    <span>⭐ Your Stars:</span>
+                    <strong id="voteStarBalance">0</strong>
+                </div>
+                <div class="vote-tabs">
+                    <button class="vote-tab active" onclick="switchVoteTab('all',this)">ALL</button>
+                    <button class="vote-tab" onclick="switchVoteTab('edn',this)">EDN48</button>
+                    <button class="vote-tab" onclick="switchVoteTab('tlp',this)">TLP48</button>
+                </div>
+                <div class="vote-list" id="voteList"></div>
+            </div>
+        </div>
+
+        <!-- PAGE: ACCOUNT -->
+        <div class="page" id="page-account">
+            <!-- Account Header -->
+            <div class="account-header-bg">
+                <div class="account-avatar-wrap">
+                    <div class="account-avatar">
+                        <span id="accountInitial">M</span>
+                    </div>
+                    <div class="account-avatar-plus"><i class="fas fa-plus"></i></div>
+                </div>
+                <span class="account-role-badge">FAN</span>
+                <h2 class="account-name" id="accountName">Member</h2>
+                <p class="account-handle" id="accountHandle">@member</p>
+            </div>
+            <!-- Stats -->
+            <div class="account-stats">
+                <div class="stat-item"><span class="stat-num" id="statOshi">0</span><span class="stat-label">Oshi</span></div>
+                <div class="stat-item"><span class="stat-num" id="statKami">0</span><span class="stat-label">Kami-Oshi</span></div>
+                <div class="stat-item"><span class="stat-num" id="statStars">0</span><span class="stat-label">STAR</span></div>
+                <div class="stat-item"><span class="stat-num" id="statTokens">0</span><span class="stat-label">Token</span></div>
+            </div>
+            <!-- Star Button -->
+            <div class="star-btn-area">
+                <button class="big-star-btn" onclick="navigateTo('spark')">
+                    <span class="big-star-icon">⭐</span>
+                    <span>STAR</span>
+                </button>
+            </div>
+            <!-- Action Buttons -->
+            <div class="account-actions">
+                <button class="acc-action-btn" onclick="editProfile()"><i class="fas fa-tag"></i> Edit Profile</button>
+                <button class="acc-action-btn" onclick="showToast('ออกจากระบบแล้ว','info')"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+            <!-- My Account Section -->
+            <div class="section">
+                <h3 class="section-heading"><span class="heading-bar pink-bar"></span> MY ACCOUNT</h3>
+                <div class="account-menu-list">
+                    <div class="acc-menu-item" onclick="showOshiList()">
+                        <span class="acc-menu-icon">⭐</span>
+                        <span>List คนที่โอชิ</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="acc-menu-item" id="kamiOshiRow">
+                        <span class="acc-menu-icon">👑</span>
+                        <span>Kami-Oshi</span>
+                        <span class="acc-menu-value" id="kamiOshiName">—</span>
+                    </div>
+                    <div class="acc-menu-item">
+                        <span class="acc-menu-icon">⭐</span>
+                        <span>Stars</span>
+                        <span class="acc-menu-value" id="accMenuStars">0</span>
+                    </div>
+                    <div class="acc-menu-item">
+                        <span class="acc-menu-icon">🪙</span>
+                        <span>Tokens</span>
+                        <span class="acc-menu-value" id="accMenuTokens">0</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Oshi List (expandable) -->
+            <div class="section oshi-list-section" id="oshiListSection" style="display:none">
+                <h3 class="section-heading"><span class="heading-bar pink-bar"></span> MY OSHI LIST</h3>
+                <div class="oshi-grid" id="oshiGrid"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="bnav-item active" data-page="home" onclick="navHome()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="bnav-item" data-page="members" onclick="navMembers()">
+            <i class="fas fa-th-list"></i>
+            <span>Members</span>
+        </button>
+        <button class="bnav-item bnav-center" data-page="club" onclick="navClub()">
+            <i class="fas fa-crown" id="bnav-club-icon"></i>
+            <span id="bnav-club-label">EDEN CLUB</span>
+        </button>
+        <button class="bnav-item" data-page="music" onclick="navigateTo('music')">
+            <i class="fas fa-music"></i>
+            <span>Music</span>
+        </button>
+        <button class="bnav-item" data-page="account" onclick="navigateTo('account')">
+            <i class="fas fa-circle-user"></i>
+            <span>Account</span>
+        </button>
+    </nav>
+
+    <!-- ===== MEMBER DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="memberModal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== VOTE MODAL ===== -->
+    <div class="modal-overlay" id="voteModal" onclick="if(event.target===this)closeVoteModal()">
+        <div class="modal-sheet vote-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-body" id="voteModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== OSHI LIST MODAL ===== -->
+    <div class="modal-overlay" id="oshiModal" onclick="if(event.target===this)closeOshiModal()">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-body" id="oshiModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
